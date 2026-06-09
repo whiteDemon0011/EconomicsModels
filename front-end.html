@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="cursor">
+<head>
+    <title> Page Title </title>
+    <style> 
+        .cursor {
+            cursor: url('cursor.png'), pointer;
+        }
+
+        body {
+            background-color: lightpink;
+            
+        }
+
+        button.emotion {
+            background-color: pink;
+            border-radius: 75%;
+            border-color: darkmagenta;
+            display: inline-block;
+            font-family: Comic Sans MS; 
+            font-weight: bold; 
+            height: 30px; 
+            width: 100px;
+        }
+
+        p.text {
+            font-family: Comic Sans MS; 
+            font-weight: bold;
+        }
+
+        textarea.textbox {
+            background-color: whitesmoke;
+            border-color: darkmagenta;
+            border-width: 2px; 
+            display: none; 
+            height: 500px; 
+            width: 412px; 
+            margin-bottom: 50p; 
+        }
+
+        button.burn {
+            background-color: orange; 
+            border-radius: 50%;
+            border-color: orangered; 
+            font-family: Comic Sans MS; 
+            font-weight: bold; 
+            font-size: 40px; 
+            color: orangered; 
+            height: 75px;
+            width: 250px; 
+        }
+
+        div.button-div {
+            margin-top: 50px; 
+            margin-left: 0px;
+        }
+
+        button.rules {
+            background-color: pink;
+            border-radius: 75%;
+            border-color: darkmagenta;
+            display: inline-block;
+            font-family: Comic Sans MS; 
+            font-weight: bold; 
+            font-size: 40px; 
+            color: #770144;
+            height: 75px; 
+            width: 250px; 
+            
+        }
+
+    </style>
+    <script>
+        /*
+        function clickButtonTextBox(){
+            // person appears
+            document.getElementById("textbox").style.display = 'inline-block';
+            //type.style.display ='block'; 
+        }
+
+        function fireMove(){
+
+        }*/
+        /*var disgustButton = document.getElementById('disgustID');
+        var disgust = document.getElementById('disgust-img');
+
+
+        var sadButton = document.getElementById('sadID');
+        var sad = document.getElementById('sad-img');
+
+
+        var fetchButton = document.getElementById('fetchId');
+        var fetched = document.getElementById('fetch-img');
+
+
+        var jealousButton = document.getElementById('jealousID');
+        var jealous = document.getElementById('jealous-img');
+
+
+        var angryButton = document.getElementById('angryID');
+        var angry = document.getElementById('angry-img');
+
+
+        var loveButton = document.getElementById('loveID');
+        var love = document.getElementById('love-img');
+
+
+
+
+        var textBox = document.getElementById('textbox');
+        var message = document.getElementById('initial-text');
+        var reactionSpeech = document.getElementById('reaction-text');
+        */
+        //var fireOne = document.getElementById('');
+        //var fireTwo = document.getElementById(''); 
+
+        /*window.addEventListener("load", event => {
+        const audio = document.getElementById('music');
+        //audio.volume = 100;
+        audio.play(); 
+        })*/
+        //document.body.style.cursor = cursors.png;
+        // scene changes
+        //document.getElementsByTagName("body")[0].style.cursor = "cursor.png";
+
+
+        function bookButton(){
+        audio = document.getElementById('click');
+        audio.play();
+        document.getElementById('scene_1').style.display = 'none';
+        document.getElementById('scene_2').style.display = 'block';
+        audio = document.getElementById('music');
+        audio.play();
+        }
+
+
+        function startButton(){
+        audio = document.getElementById('click');
+        audio.play();
+        document.getElementById('scene_2').style.display = 'none';
+        document.getElementById('scene_3').style.display = 'block';
+        }
+
+
+        function returnHome(){
+        audio = document.getElementById('click');
+        audio.play();
+        audio = document.getElementById('flame');
+        audio.pause();
+        document.getElementById("scene_3").style.display = 'none';
+        document.getElementById("scene_1").style.display = 'block';
+        document.getElementById('returnID').style.display = "none";
+        yPos = 700;
+        ySpeed = 20;
+        document.getElementById('fire').style.display = 'none';
+
+        document.getElementById('loveID').style.display = 'inline-block';
+        document.getElementById('angryID').style.display = 'inline-block';
+        document.getElementById('jealousID').style.display = 'inline-block';
+        document.getElementById('fetchID').style.display = 'inline-block';
+        document.getElementById('sadID').style.display = 'inline-block';
+        document.getElementById('disgustID').style.display = 'inline-block';
+        document.getElementById('burn-div').style.display = 'inline-block';
+
+        document.getElementById('reaction-text').style.display = 'none';
+        document.getElementById('sad-img').style.display = 'none';
+        document.getElementById('angry-img').style.display = 'none';
+        document.getElementById('love-img').style.display = 'none';
+        document.getElementById('jealous-img').style.display = 'none';
+        document.getElementById('fetch-img').style.display = 'none';
+        document.getElementById('disgust-img').style.display = 'none';
+
+        document.getElementById('textbox').style.display = 'none';
+        document.getElementById('initial-text').style.display = 'block';
+        document.getElementById('burn-div').style.display = 'none';
+        }
+
+        
+
+        // removes emotion buttons from screen
+        function removeEmotions(){
+        audio = document.getElementById('click');
+        audio.play();
+        document.getElementById('loveID').style.display = 'none';
+        document.getElementById('angryID').style.display = 'none';
+        document.getElementById('jealousID').style.display = 'none';
+        document.getElementById('fetchID').style.display = 'none';
+        document.getElementById('sadID').style.display = 'none';
+        document.getElementById('disgustID').style.display = 'none';
+        document.getElementById('burn-div').style.display = 'block';
+        }
+
+
+        // displays based on what emotion clicked
+        function clickDisgust(){
+        document.getElementById('disgust-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "Ew, seriously? Whatever happend to you has to be so beyond gross. Tell me all about it... ";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+        function clickSad(){
+        document.getElementById('sad-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "Oh my gosh, that's like, totally heartbreaking that you feel that way. Why does life have to be so, like, unfair sometimes? Tell me all about it...";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+        function clickFetch(){
+        document.getElementById('fetch-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "Oh my gosh, stop. I'm seriously like so happy for you! Tell me all about it...";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+        function clickJealous(){
+        document.getElementById('jealous-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "Okay spill!! Who are we sabatoging next?? Tell me all about it...";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+        function clickAngry(){
+        document.getElementById('angry-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "UGH! I totally get it. My mom's been bit**ing at me ALL day! Tell me all about it...btw i love your shoes!! where did you get them :)";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+
+        function clickLove(){
+        document.getElementById('love-img').style.display = 'block';
+        removeEmotions();
+        document.getElementById('reaction-text').innerHTML = "Oh my gosh, you're, like, totally in love? WHO WHEN WHAT WHERE HOW?!?!? tell me everything... ;)";
+        document.getElementById('reaction-text').style.display = 'block';
+        document.getElementById("textbox").style.display = 'inline-block';
+        document.getElementById('initial-text').style.display = 'none';
+        }
+
+
+        var yPos = 700;
+        var ySpeed = 20;
+
+        function burn(){
+        
+        var fire = document.getElementById('fire');
+        fire.style.display = 'block';
+
+        yPos -= ySpeed;
+        fire.style.top = yPos + 'px';
+        
+        if (yPos < -465){
+            return;
+        }
+
+        requestAnimationFrame(burn);
+    
+        document.getElementById('textbox').value = '';
+        document.getElementById('returnID').style.display = "block";
+        }
+
+        function burnSound(){
+            audio = document.getElementById('flame');
+            audio.play();
+        }
+        
+
+    </script>
+</head>
+
+<body  style="text-align:center; overflow: hidden;">
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+    <audio id="click">
+        <source src="click.mp3" type="audio/mp3">
+    </audio>
+    <audio id="flame" loop>
+        <source src="flame.mp3" type="audio/mp3">
+    </audio>
+
+
+    <div id="scene_1" style="display: block; position: relative;">
+        <div style="display: inline-block; width: 30%; position: absolute; top: 300px; left: 15%;">
+            <p class="text" style="font-size: 50px; color: #770144;">Click on the book to begin...<br> I wanna hear all your thoughts</p>
+        </div>
+        <div style="display: inline-block; margin-top: 10%; margin-left: 300px; position: absolute; top: 100%; left: 40%;">
+            <button class="cursor" id="book-button" onclick="bookButton()" style="appearance: none; border: none; background-color: lightpink;"><img src="burn-book-cover.png" style="height: 120%; width: 120%;"></button>
+        </div>
+        
+    </div>
+
+    <div id="scene_2" style="display: none;">
+        <div style="width: 1024px; height: 600px; margin: auto; margin-top: 10%; position: relative;">
+            <img src="rules-page.jpg" style="width: 1024; height: 600px; margin: auto; border: 0px;">
+            <div style="display: inline-block; width: 30%; position: absolute; top: 120px; left: 600px;">
+                <p class="text" style="font-size: 40px; color: #770144;">Are you willing to abide by the rules?</p>
+                <button class="rules cursor" id="rules-button" onclick="startButton()">YES</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene_3" style="display: none;">
+        <div style="width: 1024px; height: 600px; margin: auto; margin-top: 10%; position: relative;">
+            <img src="notebook paper.png" style="width: 1024; height: 600px; margin:auto; border: 0px;">
+            <div style="display: inline-block; width: 49%; position: absolute; top: 50px; left: 15px;">
+                <div class="button-div">
+                    <button class="emotion cursor" id="angryID" onclick="clickAngry()" style="margin-right: 15px;">ANGRY</button>
+                    <button class="emotion cursor" id="disgustID" onclick="clickDisgust()" style="margin-right: 15px;">DISGUSTED</button>
+                    <button class="emotion cursor" id="sadID" onclick="clickSad()">SAD</button>
+                </div>
+                <div class="button-div">
+                    <button class="emotion cursor" id="fetchID" onclick="clickFetch()" style="margin-right: 15px;">FETCH</button>
+                    <button class="emotion cursor" id="jealousID" onclick="clickJealous()" style="margin-right: 15px;">JEALOUS</button>
+                    <button class="emotion cursor" id="loveID" onclick="clickLove()">LOVE</button>
+                </div>
+                <div style="margin-top: 50px; margin-left: 0px;">
+                    <p class="text" id="initial-text" style="display: block; font-size: 40px;">How are you feeling today bi***?</p>
+                    <p class="text" id="reaction-text" style="display: none; font-size: 20px; margin-top: 35px; margin-left: 215px; width: 250px;">placeholder text omg like so cool i love techy stuff</p>
+                </div>
+                <div>
+                    <img id="angry-img" src="angry.png" style="display: none; width: 45%; height: 45%; margin-top: -125px; margin-left: 50px;">
+                    <img id="disgust-img" src="disgust.png" style="display: none; width: 30%; height: 30%; margin-top: -85px; margin-left: 50px;">
+                    <img id="sad-img" src="love.png" style="display: none; width: 35%; height: 35%; margin-top: -151px; margin-left: 50px;">
+                    <img id="fetch-img" src="fetch.png" style="display: none; width: 35%; height: 35%; margin-top: -77px; margin-left: 50px;">
+                    <img id="jealous-img" src="jealous.png" style="display: none; width: 80%; height: 80%; margin-top: 90px; margin-left: 15px;">
+                    <img id="love-img" src="sad.png" style="display: none; width: 45%; height: 45%; margin-top: -81px; margin-left: 16px;">
+                </div>
+            </div>
+            <div style="display: inline-block; width: 49%; margin-top: 50px; position: absolute; top: 10px; left: 500px;">
+                <textarea class="textbox" id="textbox" rows="32" cols="80" placeholder="Write to your heart's content..." style="font-family: Comic Sans MS; font-weight: bold; font-size: 20px; color: hotpink;"></textarea>
+            </div>
+            
+            <div id="fire" style="display: none; position: absolute; top: 1000px; margin-left: -500px; ">
+                <img src="fire.png">
+            </div>
+        </div>
+        <div id="burn-div" style="display: none; margin-left: auto; margin-right: auto; margin-top: 50px;">
+            <button class="burn cursor" id="burn" onclick="requestAnimationFrame(burn); burnSound();">BURN</button>
+        </div>
+        <div style="margin-left: 700px; margin-top: -300px; position: absolute;">
+            <button id="returnID" class="burn cursor" onclick="returnHome()" style="display: none;">RETURN</button>
+        </div>
+        
+    </div>
+</body>
+</html>
